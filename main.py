@@ -36,6 +36,16 @@ def get_db_connection():
 def index():
     return render_template('index.html')
 
+@app.route("/sydney")
+def sydney():
+    return render_template("sydney.html")
+@app.route("/jessica")
+def jessica():
+    return render_template("jessica.html")
+@app.route("/rakha")
+def rakha():
+    return render_template("rakha.html")
+
 
 @app.route('/success')
 def success():

@@ -60,8 +60,10 @@
           <h3 id="name">
             Sydney Venecia
           </h3>
-          <div class="tagline">KANDIDAT 1</div>
-          <a href="#" class="redirect" target="_blank" rel="noopener">Visi Misi</a>
+          <div class="tagline-wrapper">
+            <div class="tagline">KANDIDAT 1</div>
+            <a href="/sydney" class="btn-visi-misi" onclick="event.stopPropagation()">VISI MISI</a>
+          </div>
         </div>
         <div class="card-sticker">★</div>
       </div>
@@ -76,8 +78,10 @@
           <h3 id="name">
             Jessica Duangmun
           </h3>
-          <div class="tagline">KANDIDAT 2</div>
-          <a href="#" class="redirect" target="_blank" rel="noopener">Visi Misi</a>
+          <div class="tagline-wrapper">
+            <div class="tagline">KANDIDAT 2</div>
+            <a href="/jessica" class="btn-visi-misi" onclick="event.stopPropagation()">VISI MISI</a>
+          </div>
         </div>
         <div class="card-sticker">✦</div>
       </div>
@@ -92,8 +96,10 @@
           <h3 id="name">
             Rakha Aqila Astro
           </h3>
-          <div class="tagline">KANDIDAT 3</div>
-          <a href="#" class="redirect" target="_blank" rel="noopener">Visi Misi</a>
+          <div class="tagline-wrapper">
+            <div class="tagline">KANDIDAT 3</div>
+            <a href="/rakha" class="btn-visi-misi" onclick="event.stopPropagation()">VISI MISI</a>
+          </div>
         </div>
         <div class="card-sticker">●</div>
       </div>
@@ -353,7 +359,8 @@
 
     candidateCards.forEach(card => {
       card.addEventListener('click', (e) => {
-        if (e.target.classList.contains('redirect')) {
+        // Cek apakah yang diklik adalah tombol visi misi
+        if (e.target.classList.contains('btn-visi-misi')) {
           return;
         }
         

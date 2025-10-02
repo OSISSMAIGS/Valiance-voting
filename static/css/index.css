@@ -391,6 +391,16 @@ body::before {
   transform: rotate(-1deg);
 }
 
+/* Tagline wrapper - untuk layout tagline dan tombol */
+.tagline-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0 15px;
+}
+
 .info .tagline {
   display: inline-block;
   background: #000;
@@ -398,29 +408,57 @@ body::before {
   font-weight: 900;
   font-size: 16px;
   padding: 5px 20px;
-  margin: 10px 0 15px;
   letter-spacing: 2px;
   font-family: "Bebas Neue", sans-serif;
   transform: rotate(-1deg);
   box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+  margin: 0;
 }
 
-/* Button - sticker style */
-.info .redirect {
+/* Tombol Visi Misi - Retro sticker style */
+.btn-visi-misi {
   display: inline-block;
   text-decoration: none;
-  padding: 12px 30px;
-  background: #ff6b6b;
-  color: #fff;
+  padding: 6px 16px;
   font-weight: 900;
-  font-size: 16px;
+  font-size: 14px;
   font-family: "Bebas Neue", sans-serif;
-  letter-spacing: 2px;
-  border: 4px solid #000;
-  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+  letter-spacing: 1.5px;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
   transition: all 0.3s ease;
   text-transform: uppercase;
-  transform: rotate(-2deg);
+  transform: rotate(2deg);
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* Warna tombol berbeda untuk setiap kandidat */
+.each-info#card-1 .btn-visi-misi {
+  background: linear-gradient(135deg, #ff6b6b, #ff5252);
+}
+
+.each-info#card-2 .btn-visi-misi {
+  background: linear-gradient(135deg, #ffd93d, #ffc107);
+  color: #000;
+}
+
+.each-info#card-3 .btn-visi-misi {
+  background: linear-gradient(135deg, #6bcf7f, #4caf50);
+}
+
+.btn-visi-misi:hover {
+  transform: rotate(0deg) translate(2px, 2px);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
+.each-info#card-2 .btn-visi-misi:hover {
+  color: #000;
+}
+
+/* Button - sticker style (old redirect button - now hidden) */
+.info .redirect {
   display: none;
 }
 
@@ -472,11 +510,6 @@ body::before {
 
 .each-info:hover .candidate-img {
   transform: scale(1.05);
-}
-
-.info .redirect:hover {
-  transform: rotate(0deg) translate(2px, 2px);
-  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
 }
 
 /* Modal - scrapbook style */
@@ -670,11 +703,10 @@ body::before {
 }
 
 #otp-message {
-  word-break: break-word;   /* patahkan kata panjang */
-  overflow-wrap: break-word; /* alternatif modern */
-  white-space: normal;      /* biar teks bisa turun ke baris berikutnya */
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
 }
-
 
 /* Responsiveness */
 @media (max-width: 768px) {
@@ -706,6 +738,21 @@ body::before {
     height: 70px;
     font-size: 40px;
   }
+
+  /* Adjust tagline wrapper untuk mobile */
+  .tagline-wrapper {
+    gap: 8px;
+  }
+
+  .info .tagline {
+    font-size: 14px;
+    padding: 4px 16px;
+  }
+
+  .btn-visi-misi {
+    font-size: 12px;
+    padding: 5px 14px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -729,5 +776,25 @@ body::before {
     font-size: 32px;
     top: -15px;
     right: -15px;
+  }
+
+  .info #name {
+    font-size: 24px;
+  }
+
+  /* Stack tagline dan tombol secara vertikal di layar sangat kecil */
+  .tagline-wrapper {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .info .tagline {
+    font-size: 13px;
+    padding: 4px 14px;
+  }
+
+  .btn-visi-misi {
+    font-size: 11px;
+    padding: 4px 12px;
   }
 }

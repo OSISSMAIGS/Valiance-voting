@@ -184,6 +184,6 @@ if __name__ == "__main__":
     create_database()
     create_tables()
     # Pastikan nama file CSV sesuai
-    import_csv_to_db('./raw_data/data_pemilu_unfix.csv')
+    import_csv_to_db('./raw_data/data_fix.csv')
     populate_candidates()
     print("\nSetup database selesai!")
