@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PEMILU KETOS OSIS SMA IGS</title>
+
+  <link rel="shortcut icon" href="{{ url_for('static', filename='img/valiancelogo.png') }}" type="image/x-icon">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+
+  <!-- Google Fonts - Multiple retro fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Bebas+Neue&family=Permanent+Marker&family=Rubik+Mono+One&family=Fredoka+One&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+  <!-- CHESSBOARD BACKGROUND -->
+  <div id="chessboard" aria-hidden="true"></div>
+
+  <!-- Decorative floating stickers -->
+  <div class="sticker-deco star-sticker" style="top: 10%; left: 5%; color: #FF6B6B;">★</div>
+  <div class="sticker-deco star-sticker" style="top: 20%; right: 8%; color: #FFE66D; animation-delay: 1s;">✦</div>
+  <div class="sticker-deco star-sticker" style="top: 60%; left: 3%; color: #4ECDC4; animation-delay: 2s;">●</div>
+  <div class="sticker-deco star-sticker" style="bottom: 25%; right: 5%; color: #6BCF7F; animation-delay: 1.5s;">★</div>
+
+  <!-- alert placeholder -->
+  <div id="alert-placeholder" class="container mt-3"></div>
+
+  <!-- Header - Ransom Note Style -->
+  <div class="header-wrap">
+    <div class="title-collage">
+      <h1>
+        <span class="letter-1">P</span>
+        <span class="letter-2">E</span>
+        <span class="letter-3">M</span>
+        <span class="letter-4">I</span>
+        <span class="letter-5">L</span>
+        <span class="letter-6">U</span>
+      </h1>
+      <span class="title-sub">KETUA OSIS 2025</span>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="container-main">
+    <div class="candidates">
+
+      <!-- kandidat 1 - Polaroid style -->
+      <div class="each-info" data-number="1" data-name="Sydney Venecia" role="button" tabindex="0" id="card-1">
+        <div class="number-badge">1</div>
+        <div class="img-wrapper">
+          <img class="candidate-img" src="{{ url_for('static', filename='img/sydney.png') }}" alt="Sydney Venecia">
+        </div>
+        <div class="info">
+          <h3 id="name">
+            Sydney Venecia
+          </h3>
+          <div class="tagline">KANDIDAT 1</div>
+          <a href="#" class="redirect" target="_blank" rel="noopener">Visi Misi</a>
+        </div>
+        <div class="card-sticker">★</div>
+      </div>
+
+      <!-- kandidat 2 -->
+      <div class="each-info" data-number="2" data-name="Jessica Duangmun" role="button" tabindex="0" id="card-2">
+        <div class="number-badge">2</div>
+        <div class="img-wrapper">
+          <img class="candidate-img" src="{{ url_for('static', filename='img/jesmun.png') }}" alt="Jessica Duangmun">
+        </div>
+        <div class="info">
+          <h3 id="name">
+            Jessica Duangmun
+          </h3>
+          <div class="tagline">KANDIDAT 2</div>
+          <a href="#" class="redirect" target="_blank" rel="noopener">Visi Misi</a>
+        </div>
+        <div class="card-sticker">✦</div>
+      </div>
+
+      <!-- kandidat 3 -->
+      <div class="each-info" data-number="3" data-name="Rakha Aqila Astro" role="button" tabindex="0" id="card-3">
+        <div class="number-badge">3</div>
+        <div class="img-wrapper">
+          <img class="candidate-img" src="{{ url_for('static', filename='img/rakha.png') }}" alt="Rakha Aqila Astro">
+        </div>
+        <div class="info">
+          <h3 id="name">
+            Rakha Aqila Astro
+          </h3>
+          <div class="tagline">KANDIDAT 3</div>
+          <a href="#" class="redirect" target="_blank" rel="noopener">Visi Misi</a>
+        </div>
+        <div class="card-sticker">●</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="voteModal" tabindex="-1" aria-labelledby="voteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="voteModalLabel">Konfirmasi Pilihan</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">X</button>
+        </div>
+        <div class="modal-body">
+          <p>Anda memilih <strong>Kandidat <span id="candidateNumber"></span>: <span id="candidateName"></span></strong>.</p>
+
+          <div id="voteForm">
+            <p>Silakan masukkan Nama Lengkap dan NIS untuk verifikasi.</p>
+            <form id="formVote">
+              <div class="mb-3">
+                <label for="inputName" class="form-label">Nama Lengkap</label>
+                <div class="autocomplete-wrapper">
+                  <input type="text" class="form-control" id="inputName" autocomplete="off" required>
+                  <div class="autocomplete-dropdown" id="nameDropdown"></div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="inputNis" class="form-label">NIS</label>
+                <input type="text" class="form-control" id="inputNis" required>
+              </div>
+              <button type="submit" class="btn btn-success w-100">Vote Sekarang</button>
+            </form>
+          </div>
+
+          <div id="loading" class="text-center mt-3" style="display: none;">
+            <div class="spinner-border" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p>Memproses...</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
+          crossorigin="anonymous"></script>
+
+  <!-- CHESSBOARD generator script -->
+  <script>
+  (function(){
+    const container = document.getElementById('chessboard');
+    if(!container) return;
+
+    // ambil warna dari root CSS vars
+    const rootStyles = getComputedStyle(document.documentElement);
+    const colorBlue = rootStyles.getPropertyValue('--card1-light').trim() || 'rgb(200, 223, 235)';
+    const colorYellow = rootStyles.getPropertyValue('--card2-light').trim() || 'rgb(252, 215, 172)';
+    const colorRed = rootStyles.getPropertyValue('--card3-light').trim() || 'rgb(238, 133, 147)';
+    const colorWhite = 'rgb(255, 255, 255)';
+
+    // Pattern: biru, putih, kuning, putih, merah, putih (repeat every 6)
+    const colorPattern = [colorBlue, colorWhite, colorYellow, colorWhite, colorRed, colorWhite];
+
+    let resizeTimer = null;
+
+    function buildBoard(){
+      // ukuran kotak (px) - adjust untuk ukuran yang diinginkan
+      const baseCellPx = 80;
+      const cols = Math.ceil(window.innerWidth / baseCellPx);
+      const rows = Math.ceil(window.innerHeight / baseCellPx);
+      const total = cols * rows;
+
+      // bersihkan dulu
+      container.innerHTML = '';
+      container.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      container.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+
+      // buat pattern chessboard dengan pattern: biru, putih, kuning, putih, merah, putih
+      for(let r = 0; r < rows; r++){
+        for(let c = 0; c < cols; c++){
+          const cell = document.createElement('div');
+          cell.className = 'cb-cell';
+          
+          // Pattern bersilangan: biru, putih, kuning, putih, merah, putih
+          const patternIndex = (r + c) % 6;
+          cell.style.backgroundColor = colorPattern[patternIndex];
+          
+          container.appendChild(cell);
+        }
+      }
+    }
+
+    // build now
+    buildBoard();
+
+    // rebuild pada resize (debounce)
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(buildBoard, 150);
+    });
+
+  })();
+  </script>
+
+  <script>
+    // --- Utility: show alert in alert-placeholder ---
+    function showAlert(message, type='danger', timeout=4000) {
+      const container = document.getElementById('alert-placeholder');
+      container.innerHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+          ${escapeHtml(message)}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      `;
+      if (timeout > 0) {
+        setTimeout(() => {
+          const alertEl = container.querySelector('.alert');
+          if (alertEl) {
+            const bsAlert = bootstrap.Alert.getOrCreateInstance(alertEl);
+            bsAlert.close();
+          }
+        }, timeout);
+      }
+    }
+
+    // Simple text escaper to avoid injecting HTML from server
+    function escapeHtml(unsafe) {
+      if (unsafe === null || unsafe === undefined) return '';
+      return String(unsafe)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Autocomplete functionality
+    const nameInput = document.getElementById('inputName');
+    const nameDropdown = document.getElementById('nameDropdown');
+    let debounceTimer;
+    let currentFocus = -1;
+
+    // Highlight matched text in name (safe because used only to render client-fetched names)
+    function highlightMatch(text, query) {
+      if(!query) return text;
+      const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+      return text.replace(regex, '<mark>$1</mark>');
+    }
+    function escapeRegExp(string) {
+      return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    async function searchNames(query) {
+      try {
+        const response = await fetch(`/search-names?q=${encodeURIComponent(query)}`);
+        const data = await response.json();
+        return data.names || [];
+      } catch (error) {
+        console.error('Error fetching names:', error);
+        return [];
+      }
+    }
+
+    function showDropdown(names, query) {
+      if (names.length === 0) {
+        nameDropdown.innerHTML = '<div class="autocomplete-no-results">Nama tidak ditemukan</div>';
+        nameDropdown.classList.add('show');
+        return;
+      }
+
+      const items = names.map((name, index) => 
+        `<div class="autocomplete-item" data-index="${index}" data-name="${escapeHtml(name)}">
+          ${highlightMatch(escapeHtml(name), query)}
+        </div>`
+      ).join('');
+
+      nameDropdown.innerHTML = items;
+      nameDropdown.classList.add('show');
+      currentFocus = -1;
+
+      document.querySelectorAll('.autocomplete-item').forEach(item => {
+        item.addEventListener('click', function() {
+          nameInput.value = this.getAttribute('data-name');
+          hideDropdown();
+          nameInput.focus();
+        });
+      });
+    }
+
+    function hideDropdown() {
+      nameDropdown.classList.remove('show');
+      currentFocus = -1;
+    }
+
+    function addActive(items) {
+      if (!items) return false;
+      removeActive(items);
+      if (currentFocus >= items.length) currentFocus = 0;
+      if (currentFocus < 0) currentFocus = items.length - 1;
+      items[currentFocus].classList.add('active');
+      items[currentFocus].scrollIntoView({ block: 'nearest' });
+    }
+
+    function removeActive(items) {
+      items.forEach(item => item.classList.remove('active'));
+    }
+
+    nameInput.addEventListener('input', function(e) {
+      const query = e.target.value.trim();
+      clearTimeout(debounceTimer);
+      if (query.length < 2) {
+        hideDropdown();
+        return;
+      }
+      debounceTimer = setTimeout(async () => {
+        const names = await searchNames(query);
+        showDropdown(names, query);
+      }, 300);
+    });
+
+    nameInput.addEventListener('keydown', function(e) {
+      const items = document.querySelectorAll('.autocomplete-item');
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        currentFocus++;
+        addActive(items);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        currentFocus--;
+        addActive(items);
+      } else if (e.key === 'Enter') {
+        if (currentFocus > -1 && items[currentFocus]) {
+          e.preventDefault();
+          nameInput.value = items[currentFocus].getAttribute('data-name');
+          hideDropdown();
+        }
+      } else if (e.key === 'Escape') {
+        hideDropdown();
+      }
+    });
+
+    document.addEventListener('click', function(e) {
+      if (e.target !== nameInput && !nameDropdown.contains(e.target)) {
+        hideDropdown();
+      }
+    });
+
+    // Modal voting functionality
+    const voteModal = new bootstrap.Modal(document.getElementById('voteModal'));
+    const candidateCards = document.querySelectorAll('.each-info');
+
+    candidateCards.forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.classList.contains('redirect')) {
+          return;
+        }
+        
+        const number = card.getAttribute('data-number');
+        const name = card.getAttribute('data-name');
+        
+        document.getElementById('candidateNumber').textContent = number;
+        document.getElementById('candidateName').textContent = name;
+        
+        document.getElementById('voteForm').style.display = 'block';
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('formVote').reset();
+        hideDropdown();
+        document.getElementById('alert-placeholder').innerHTML = '';
+
+        voteModal.show();
+      });
+    });
+
+    // --- handle Vote submission ---
+    document.getElementById('formVote').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const name = nameInput.value.trim();
+      const nis = document.getElementById('inputNis').value.trim();
+      const candidateNumber = document.getElementById('candidateNumber').textContent;
+
+      if (!name || !nis) {
+        showAlert('Nama dan NIS wajib diisi.', 'warning');
+        return;
+      }
+      
+      document.getElementById('loading').style.display = 'block';
+      
+      try {
+        const response = await fetch('/vote', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ 
+            name, 
+            nis, 
+            candidate_id: candidateNumber 
+          })
+        });
+        
+        const data = await response.json();
+        
+        document.getElementById('loading').style.display = 'none';
+        
+        if (data.status === 'success') {
+          // Redirect ke halaman success
+          window.location.href = '/success';
+        } else {
+          showAlert(data.message || 'Terjadi kesalahan saat voting.', 'danger');
+        }
+      } catch (error) {
+        document.getElementById('loading').style.display = 'none';
+        console.error(error);
+        showAlert('Terjadi kesalahan jaringan. Silakan coba lagi.', 'danger');
+      }
+    });
+  </script>
+</body>
+</html>

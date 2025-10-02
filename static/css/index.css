@@ -1,0 +1,733 @@
+:root {
+  --retro-blue: rgb(162, 191, 215);
+  --retro-yellow: rgb(248, 208, 56);
+  --retro-olive: rgb(174, 171, 139);
+  --retro-green: rgb(142, 178, 117);
+
+  /* Kandidat 1 */
+  --card1-light: rgb(200, 223, 235);
+  --card1-dark: rgb(149, 174, 204);
+
+  /* Kandidat 2 */
+  --card2-light: rgb(252, 215, 172);
+  --card2-dark: rgb(236, 233, 210);
+
+  /* Kandidat 3 */
+  --card3-light: rgb(238, 133, 147);
+  --card3-dark: rgb(199, 103, 121);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* CHESSBOARD BACKGROUND STYLES */
+#chessboard {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: grid;
+  pointer-events: none;
+}
+
+.cb-cell {
+  width: 100%;
+  height: 100%;
+  transition: background-color 0.3s ease;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: transparent;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #2c3e50;
+  padding: 20px 10px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Checkered pattern overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.05) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.05) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.05) 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+/* Alert placeholder */
+#alert-placeholder {
+  max-width: 900px;
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1056;
+}
+
+/* Header - Ransom note style typography */
+.header-wrap {
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.title-collage {
+  position: relative;
+  display: inline-block;
+  padding: 20px;
+}
+
+/* Mixed typography letters */
+.title-collage h1 {
+  font-size: 0;
+  line-height: 1;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+  align-items: center;
+}
+
+.title-collage h1 span {
+  display: inline-block;
+  padding: 10px 15px;
+  font-size: 56px;
+  font-weight: 900;
+  text-transform: uppercase;
+  border: 4px solid #000;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+  transform: rotate(var(--rotate, 0deg));
+}
+
+/* Different styles for each letter */
+.letter-1 {
+  background: rgb(248, 208, 56);
+  color: rgb(170, 48, 92);
+  font-family: "Bebas Neue", sans-serif;
+  --rotate: -5deg;
+}
+.letter-2 {
+  background: rgb(140, 176, 117);
+  color: rgb(255, 180, 188);
+  font-family: "Permanent Marker", cursive;
+  --rotate: 3deg;
+}
+.letter-3 {
+  background: rgb(205, 134, 131);
+  color: rgb(223, 223, 223);
+  font-family: "Rubik Mono One", sans-serif;
+  --rotate: -2deg;
+}
+.letter-4 {
+  background: rgb(191, 65, 69);
+  color: rgb(250, 211, 95);
+  font-family: "Fredoka One", cursive;
+  --rotate: 4deg;
+}
+.letter-5 {
+  background: rgb(191, 164, 134);
+  color: #fff;
+  font-family: "Bebas Neue", sans-serif;
+  --rotate: -3deg;
+}
+.letter-6 {
+  background: #aa96da;
+  color: #fff;
+  font-family: "Permanent Marker", cursive;
+  --rotate: 2deg;
+}
+
+.title-sub {
+  display: block;
+  font-size: 32px;
+  font-weight: 900;
+  font-family: "Bebas Neue", sans-serif;
+  color: #fff;
+  margin-top: 15px;
+  letter-spacing: 4px;
+  background-color: rgb(157, 159, 110);
+  padding: 10px 30px;
+  border: 4px solid #000;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.3);
+  transform: rotate(-1deg);
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.title-sub::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(45deg, #f8efaa 25%, transparent 25%),
+    linear-gradient(-45deg, #f8efaa 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f8efaa 75%),
+    linear-gradient(-45deg, transparent 75%, #f8efaa 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.2;
+}
+
+/* Decorative stickers */
+.sticker-deco {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.star-sticker {
+  font-size: 50px;
+  animation: rotate-slow 8s linear infinite;
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Container utama */
+.container-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Candidate grid */
+.candidates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 50px;
+  align-items: start;
+}
+
+/* Polaroid-style card */
+.each-info {
+  position: relative;
+  background: #fff;
+  padding: 15px 15px 60px 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  min-height: 480px;
+  transform: rotate(var(--card-rotate, 0deg));
+  border: 0.8rem solid white;
+}
+
+.each-info[data-number="1"] {
+  --card-rotate: -3deg;
+}
+.each-info[data-number="2"] {
+  --card-rotate: 2deg;
+}
+.each-info[data-number="3"] {
+  --card-rotate: -2deg;
+}
+
+/* Washi tape effect */
+.each-info::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 30%;
+  width: 40%;
+  height: 25px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 220, 100, 0.7),
+    rgba(255, 220, 100, 0.7) 10px,
+    rgba(255, 200, 100, 0.7) 10px,
+    rgba(255, 200, 100, 0.7) 20px
+  );
+  border-left: 2px solid rgba(0, 0, 0, 0.1);
+  border-right: 2px solid rgba(0, 0, 0, 0.1);
+  transform: rotate(-2deg);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+/* Number badge - collage style */
+.number-badge {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Fredoka One", cursive;
+  font-size: 48px;
+  color: #fff;
+  border: 5px solid #000;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.4);
+  z-index: 15;
+  transform: rotate(15deg);
+  transition: transform 0.3s ease;
+}
+
+.each-info#card-1 {
+  background-color: var(--card1-light);
+}
+.each-info#card-2 {
+  background-color: var(--card2-light);
+}
+.each-info#card-3 {
+  background-color: var(--card3-light);
+}
+
+.each-info[data-number="1"] .number-badge {
+  background: linear-gradient(135deg, #ff6b6b, #ff5252);
+}
+
+.each-info[data-number="2"] .number-badge {
+  background: linear-gradient(135deg, #ffd93d, #ffc107);
+}
+
+.each-info[data-number="3"] .number-badge {
+  background: linear-gradient(135deg, #6bcf7f, #4caf50);
+}
+
+/* Image with retro border */
+.img-wrapper {
+  position: relative;
+  padding: 10px;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  border: 5px solid #000;
+  margin-bottom: 15px;
+}
+
+.each-info[data-number="1"] .img-wrapper {
+  --bg1: var(--card1-light);
+  --bg2: var(--card1-dark);
+}
+
+.each-info[data-number="2"] .img-wrapper {
+  --bg1: var(--card2-light);
+  --bg2: var(--card2-dark);
+}
+
+.each-info[data-number="3"] .img-wrapper {
+  --bg1: var(--card3-light);
+  --bg2: var(--card3-dark);
+}
+
+.candidate-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+  border: 3px solid #000;
+  transition: transform 0.4s ease;
+  background: #ddd;
+}
+
+/* Info section - ransom note style */
+.info {
+  padding: 15px 10px;
+  text-align: center;
+}
+
+.info #name {
+  font-size: 30px;
+  font-weight: 900;
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 2px;
+  margin: 10px 0;
+  color: #000;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* Mixed color letters for names */
+.name-letter {
+  display: inline-block;
+  padding: 2px 4px;
+  margin: 0 1px;
+}
+
+.name-letter:nth-child(odd) {
+  color: #ff6b6b;
+  transform: rotate(-2deg);
+}
+.name-letter:nth-child(even) {
+  color: #4ecdc4;
+  transform: rotate(2deg);
+}
+.name-letter:nth-child(3n) {
+  color: #ffe66d;
+  transform: rotate(-1deg);
+}
+
+.info .tagline {
+  display: inline-block;
+  background: #000;
+  color: #ffe66d;
+  font-weight: 900;
+  font-size: 16px;
+  padding: 5px 20px;
+  margin: 10px 0 15px;
+  letter-spacing: 2px;
+  font-family: "Bebas Neue", sans-serif;
+  transform: rotate(-1deg);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Button - sticker style */
+.info .redirect {
+  display: inline-block;
+  text-decoration: none;
+  padding: 12px 30px;
+  background: #ff6b6b;
+  color: #fff;
+  font-weight: 900;
+  font-size: 16px;
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 2px;
+  border: 4px solid #000;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+  display: none;
+}
+
+/* Decorative elements on cards */
+.card-sticker {
+  position: absolute;
+  font-size: 40px;
+  z-index: 5;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(180deg);
+  }
+}
+
+.each-info[data-number="1"] .card-sticker {
+  color: var(--card1-dark);
+  bottom: 10px;
+  left: 10px;
+}
+
+.each-info[data-number="2"] .card-sticker {
+  color: #ffd93d;
+  bottom: 10px;
+  right: 10px;
+}
+
+.each-info[data-number="3"] .card-sticker {
+  color: var(--card3-dark);
+  bottom: 10px;
+  left: 10px;
+}
+
+/* Hover effects */
+.each-info:hover {
+  transform: rotate(0deg) scale(1.05) translateY(-10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.each-info:hover .number-badge {
+  transform: rotate(0deg) scale(1.1);
+}
+
+.each-info:hover .candidate-img {
+  transform: scale(1.05);
+}
+
+.info .redirect:hover {
+  transform: rotate(0deg) translate(2px, 2px);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Modal - scrapbook style */
+.modal-content {
+  background: #fff9e6;
+  border: 6px solid #000;
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.3);
+  font-family: "Montserrat", sans-serif;
+}
+
+.modal-header {
+  border-bottom: 4px dashed #000;
+  padding: 25px;
+  background: linear-gradient(135deg, #ffe66d, #ffd93d);
+}
+
+.modal-title {
+  font-weight: 900;
+  font-size: 28px;
+  font-family: "Bebas Neue", sans-serif;
+  color: #000;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+.modal-body {
+  padding: 30px;
+}
+
+.modal-body p {
+  font-weight: 700;
+  color: #000;
+}
+
+.form-label {
+  font-weight: 800;
+  color: #000;
+  margin-bottom: 8px;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+.form-control {
+  border: 3px solid #000;
+  padding: 12px 15px;
+  font-weight: 600;
+  background: #fff;
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.form-control:focus {
+  border-color: #000;
+  box-shadow: 4px 4px 0 var(--retro-blue);
+  outline: none;
+}
+
+/* Buttons */
+.btn {
+  padding: 14px 30px;
+  font-weight: 900;
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 2px;
+  border: 4px solid #000;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  font-size: 18px;
+}
+
+.btn-primary {
+  background: #4ecdc4;
+  color: #000;
+}
+
+.btn-primary:hover {
+  background: #4ecdc4;
+  color: #000;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.btn-success {
+  background: #6bcf7f;
+  color: #000;
+}
+
+.btn-success:hover {
+  background: #6bcf7f;
+  color: #000;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.btn-close {
+  background: #000;
+}
+
+/* Loading spinner */
+#loading p {
+  margin-top: 15px;
+  font-weight: 800;
+  color: #000;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+  border-width: 0.4em;
+  border-color: #000;
+  border-right-color: transparent;
+}
+
+.autocomplete-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.autocomplete-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 3px solid #000;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 1000;
+  display: none;
+  margin-top: 5px;
+}
+
+.autocomplete-dropdown.show {
+  display: block;
+}
+
+.autocomplete-item {
+  padding: 12px 15px;
+  cursor: pointer;
+  border-bottom: 2px dashed rgba(0, 0, 0, 0.1);
+  font-weight: 600;
+  color: #000;
+  transition: all 0.2s ease;
+}
+
+.autocomplete-item:last-child {
+  border-bottom: none;
+}
+
+.autocomplete-item:hover,
+.autocomplete-item.active {
+  background: #ffe66d;
+  transform: translateX(3px);
+}
+
+.autocomplete-item mark {
+  background: #ff6b6b;
+  color: #fff;
+  padding: 2px 4px;
+  font-weight: 800;
+  border-radius: 2px;
+}
+
+.autocomplete-no-results {
+  padding: 12px 15px;
+  color: #666;
+  font-weight: 600;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Custom scrollbar for dropdown */
+.autocomplete-dropdown::-webkit-scrollbar {
+  width: 8px;
+}
+
+.autocomplete-dropdown::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.autocomplete-dropdown::-webkit-scrollbar-thumb {
+  background: #000;
+  border-radius: 4px;
+}
+
+.autocomplete-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
+
+#otp-message {
+  word-break: break-word;   /* patahkan kata panjang */
+  overflow-wrap: break-word; /* alternatif modern */
+  white-space: normal;      /* biar teks bisa turun ke baris berikutnya */
+}
+
+
+/* Responsiveness */
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .title-collage h1 span {
+    font-size: 40px;
+    padding: 8px 12px;
+  }
+
+  .title-sub {
+    font-size: 24px;
+    padding: 8px 20px;
+  }
+
+  .candidates {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .candidate-img {
+    height: 250px;
+  }
+
+  .number-badge {
+    width: 70px;
+    height: 70px;
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title-collage h1 span {
+    font-size: 30px;
+    padding: 6px 10px;
+  }
+
+  .title-sub {
+    font-size: 20px;
+    padding: 6px 15px;
+  }
+
+  .candidate-img {
+    height: 220px;
+  }
+
+  .number-badge {
+    width: 60px;
+    height: 60px;
+    font-size: 32px;
+    top: -15px;
+    right: -15px;
+  }
+}

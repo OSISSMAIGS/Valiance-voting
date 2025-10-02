@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voting Berhasil - OSIS SMA IGS</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Bebas+Neue&family=Permanent+Marker&family=Fredoka+One&display=swap" rel="stylesheet"/>
+
+  <link rel="shortcut icon" href="{{ url_for('static', filename='/img/valiancelogo.png') }}" type="image/x-icon">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #6BCF7F 0%, #4CAF50 50%, #45a049 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated background pattern */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-20px) scale(1.05);
+      }
+    }
+
+    /* Success container */
+    .success-container {
+      background: #fff;
+      padding: 50px 40px;
+      border: 8px solid #000;
+      box-shadow: 15px 15px 0 rgba(0, 0, 0, 0.3);
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      transform: rotate(-2deg);
+      animation: bounce-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    @keyframes bounce-in {
+      0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-2deg);
+      }
+      50% {
+        transform: scale(1.05) rotate(-2deg);
+      }
+      70% {
+        transform: scale(0.9) rotate(-2deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-2deg);
+      }
+    }
+
+    /* Decorative tape - FIXED */
+    .success-container::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 25%;
+      width: 50%;
+      height: 30px;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(207, 207, 107, 0.8),
+        rgba(190, 207, 107, 0.8) 10px,
+        rgba(152, 175, 76, 0.8) 10px,
+        rgba(170, 175, 76, 0.8) 20px
+      );
+      border-left: 2px solid rgba(0, 0, 0, 0.2);
+      border-right: 2px solid rgba(0, 0, 0, 0.2);
+      transform: rotate(-3deg);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+    }
+
+    /* Check mark icon */
+    .check-icon {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 30px;
+      background: linear-gradient(135deg, #6BCF7F, #4CAF50);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 6px solid #000;
+      box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+      animation: check-pop 1s ease 0.3s both;
+      position: relative;
+    }
+
+    @keyframes check-pop {
+      0% {
+        transform: scale(0) rotate(0deg);
+      }
+      50% {
+        transform: scale(1.2) rotate(180deg);
+      }
+      100% {
+        transform: scale(1) rotate(360deg);
+      }
+    }
+
+    .check-icon::after {
+      content: "✓";
+      font-size: 70px;
+      color: #fff;
+      font-weight: 900;
+      text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    /* Title */
+    .success-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: #000;
+      margin-bottom: 20px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      line-height: 1.2;
+      animation: slide-up 0.6s ease 0.5s both;
+    }
+
+    @keyframes slide-up {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Message */
+    .success-message {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 35px;
+      line-height: 1.6;
+      animation: slide-up 0.6s ease 0.7s both;
+    }
+
+    /* Button */
+    .btn-home {
+      display: inline-block;
+      padding: 16px 40px;
+      background: #6BCF7F;
+      color: #000;
+      font-weight: 900;
+      font-size: 20px;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 3px;
+      text-decoration: none;
+      border: 5px solid #000;
+      box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      animation: slide-up 0.6s ease 0.9s both;
+    }
+
+    .btn-home:hover {
+      background: #4CAF50;
+      transform: translate(3px, 3px);
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    /* Confetti decorations */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #FFE66D;
+      animation: confetti-fall 3s linear infinite;
+    }
+
+    .confetti:nth-child(1) {
+      left: 10%;
+      animation-delay: 0s;
+      background: #FF6B6B;
+    }
+
+    .confetti:nth-child(2) {
+      left: 20%;
+      animation-delay: 0.5s;
+      background: #4ECDC4;
+    }
+
+    .confetti:nth-child(3) {
+      left: 30%;
+      animation-delay: 1s;
+      background: #FFE66D;
+    }
+
+    .confetti:nth-child(4) {
+      left: 40%;
+      animation-delay: 1.5s;
+      background: #6BCF7F;
+    }
+
+    .confetti:nth-child(5) {
+      left: 50%;
+      animation-delay: 2s;
+      background: #FF6B6B;
+    }
+
+    .confetti:nth-child(6) {
+      left: 60%;
+      animation-delay: 0.3s;
+      background: #4ECDC4;
+    }
+
+    .confetti:nth-child(7) {
+      left: 70%;
+      animation-delay: 1.2s;
+      background: #FFE66D;
+    }
+
+    .confetti:nth-child(8) {
+      left: 80%;
+      animation-delay: 1.8s;
+      background: #6BCF7F;
+    }
+
+    .confetti:nth-child(9) {
+      left: 90%;
+      animation-delay: 0.8s;
+      background: #FF6B6B;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        top: -10%;
+        transform: rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        top: 110%;
+        transform: rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Decorative stars */
+    .star-deco {
+      position: absolute;
+      font-size: 40px;
+      animation: star-twinkle 2s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    .star-deco:nth-child(1) {
+      top: 15%;
+      left: 10%;
+      color: #FFE66D;
+      animation-delay: 0s;
+    }
+
+    .star-deco:nth-child(2) {
+      top: 25%;
+      right: 15%;
+      color: #FF6B6B;
+      animation-delay: 0.5s;
+    }
+
+    .star-deco:nth-child(3) {
+      bottom: 20%;
+      left: 12%;
+      color: #4ECDC4;
+      animation-delay: 1s;
+    }
+
+    .star-deco:nth-child(4) {
+      bottom: 30%;
+      right: 10%;
+      color: #6BCF7F;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes star-twinkle {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.8;
+      }
+      50% {
+        transform: scale(1.3) rotate(180deg);
+        opacity: 1;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .success-container {
+        padding: 40px 30px;
+      }
+
+      .success-title {
+        font-size: 36px;
+      }
+
+      .success-message {
+        font-size: 16px;
+      }
+
+      .check-icon {
+        width: 100px;
+        height: 100px;
+      }
+
+      .check-icon::after {
+        font-size: 60px;
+      }
+
+      .btn-home {
+        font-size: 18px;
+        padding: 14px 35px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .success-title {
+        font-size: 28px;
+      }
+
+      .check-icon {
+        width: 80px;
+        height: 80px;
+      }
+
+      .check-icon::after {
+        font-size: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative stars -->
+  <div class="star-deco">★</div>
+  <div class="star-deco">✦</div>
+  <div class="star-deco">●</div>
+  <div class="star-deco">★</div>
+
+  <!-- Confetti -->
+  <div class="confetti"></div>
+  <div class="confetti"></div>
+  <div class="confetti"></div>
+  <div class="confetti"></div>
+  <div class="confetti"></div>
+  <div class="confetti"></div>
+  <div class="confetti"></div>
+  <div class="confetti"></div>
+  <div class="confetti"></div>
+
+  <!-- Success container -->
+  <div class="success-container">
+    <div class="check-icon"></div>
+    <h1 class="success-title">Voting Berhasil!</h1>
+    <p class="success-message">
+      Terima kasih atas partisipasi Anda dalam pemilihan Ketua OSIS 2025.<br>
+      Suara Anda telah berhasil dicatat.
+    </p>
+    <a href="/" class="btn-home">Kembali ke Home</a>
+  </div>
+</body>
+</html>

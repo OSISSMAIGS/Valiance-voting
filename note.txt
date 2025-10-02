@@ -1,0 +1,4 @@
+UPDATE students
+SET isVote = 0,
+    Voted_candidate = NULL
+WHERE NIS=23.1964;
