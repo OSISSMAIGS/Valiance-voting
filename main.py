@@ -34,7 +34,7 @@ def get_db_connection():
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    return render_template('thankyou.html')
 
 @app.route("/sydney")
 def sydney():
@@ -55,7 +55,11 @@ def success():
 @app.route('/result')
 def result():
     """Halaman untuk menampilkan hasil voting real-time."""
-    return render_template('result.html')
+    return render_template('thankyou.html')
+
+@app.errorhandler(404)
+def not_found(error):
+    return render_template("404.html")
 
 
 @app.route('/api/results', methods=['GET'])

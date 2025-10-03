@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Polls Closed - PEMILU KETOS OSIS SMA IGS</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+
+  <!-- Google Fonts - Multiple retro fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Bebas+Neue&family=Permanent+Marker&family=Rubik+Mono+One&family=Fredoka+One&display=swap" rel="stylesheet"/>
+  <link rel="shortcut icon" href="{{ url_for('static', filename='/img/valiancelogo.png') }}" type="image/x-icon">
+
+  <style>
+    :root {
+      --retro-blue: rgb(162, 191, 215);
+      --retro-yellow: rgb(248, 208, 56);
+      --retro-olive: rgb(174, 171, 139);
+      --retro-green: rgb(142, 178, 117);
+      --card1-light: rgb(200, 223, 235);
+      --card2-light: rgb(252, 215, 172);
+      --card3-light: rgb(238, 133, 147);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    #chessboard {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: grid;
+      pointer-events: none;
+    }
+
+    .cb-cell {
+      width: 100%;
+      height: 100%;
+      transition: background-color 0.3s ease;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: transparent;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: #2c3e50;
+      padding: 20px 10px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.05) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.05) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.05) 75%);
+      background-size: 40px 40px;
+      background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.4;
+    }
+
+    .sticker-deco {
+      position: absolute;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .star-sticker {
+      font-size: 50px;
+      animation: rotate-slow 8s linear infinite;
+    }
+
+    @keyframes rotate-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .header-wrap {
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .title-collage {
+      position: relative;
+      display: inline-block;
+      padding: 20px;
+    }
+
+    .title-collage h1 {
+      font-size: 0;
+      line-height: 1;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .title-collage h1 span {
+      display: inline-block;
+      padding: 10px 15px;
+      font-size: 56px;
+      font-weight: 900;
+      text-transform: uppercase;
+      border: 4px solid #000;
+      box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+      transform: rotate(var(--rotate, 0deg));
+    }
+
+    .letter-1 {
+      background: rgb(248, 208, 56);
+      color: rgb(170, 48, 92);
+      font-family: "Bebas Neue", sans-serif;
+      --rotate: -5deg;
+    }
+    .letter-2 {
+      background: rgb(140, 176, 117);
+      color: rgb(255, 180, 188);
+      font-family: "Permanent Marker", cursive;
+      --rotate: 3deg;
+    }
+    .letter-3 {
+      background: rgb(205, 134, 131);
+      color: rgb(223, 223, 223);
+      font-family: "Rubik Mono One", sans-serif;
+      --rotate: -2deg;
+    }
+    .letter-4 {
+      background: rgb(191, 65, 69);
+      color: rgb(250, 211, 95);
+      font-family: "Fredoka One", cursive;
+      --rotate: 4deg;
+    }
+    .letter-5 {
+      background: rgb(191, 164, 134);
+      color: #fff;
+      font-family: "Bebas Neue", sans-serif;
+      --rotate: -3deg;
+    }
+    .letter-6 {
+      background: #aa96da;
+      color: #fff;
+      font-family: "Permanent Marker", cursive;
+      --rotate: 2deg;
+    }
+
+    .title-sub {
+      display: block;
+      font-size: 32px;
+      font-weight: 900;
+      font-family: "Bebas Neue", sans-serif;
+      color: #fff;
+      margin-top: 15px;
+      letter-spacing: 4px;
+      background-color: rgb(157, 159, 110);
+      padding: 10px 30px;
+      border: 4px solid #000;
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.3);
+      transform: rotate(-1deg);
+      text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    .container-main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .announcement-card {
+      position: relative;
+      background: linear-gradient(135deg, rgb(142, 178, 117), rgb(107, 207, 127));
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.1);
+      border: 0.8rem solid white;
+      transform: rotate(-1deg);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .announcement-card:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .announcement-card::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 30%;
+      width: 40%;
+      height: 25px;
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(142, 178, 117, 0.8),
+        rgba(142, 178, 117, 0.8) 10px,
+        rgba(107, 207, 127, 0.8) 10px,
+        rgba(107, 207, 127, 0.8) 20px
+      );
+      border-left: 2px solid rgba(0, 0, 0, 0.1);
+      border-right: 2px solid rgba(0, 0, 0, 0.1);
+      transform: rotate(-2deg);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+    }
+
+    .announcement-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .announcement-title {
+      font-size: 48px;
+      font-weight: 900;
+      font-family: "Bebas Neue", sans-serif;
+      letter-spacing: 3px;
+      color: #fff;
+      text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+      margin: 0;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 4px solid #000;
+      box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+      transform: rotate(1deg);
+    }
+
+    .announcement-body {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border: 4px solid #000;
+      box-shadow: inset 2px 2px 10px rgba(0, 0, 0, 0.1);
+      font-size: 16px;
+      line-height: 1.8;
+      color: #2c3e50;
+    }
+
+    .announcement-body p {
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .announcement-body strong {
+      color: rgb(170, 150, 218);
+      font-weight: 900;
+    }
+
+    .announcement-footer {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 3px dashed rgba(0, 0, 0, 0.2);
+      text-align: right;
+      font-style: italic;
+    }
+
+    .announcement-footer p {
+      margin: 5px 0;
+      font-weight: 700;
+    }
+
+    .card-sticker {
+      position: absolute;
+      font-size: 60px;
+      color: rgba(255, 255, 255, 0.6);
+      z-index: 5;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(180deg); }
+    }
+
+    .sticker-top-left {
+      top: 20px;
+      left: 20px;
+    }
+
+    .sticker-bottom-right {
+      bottom: 20px;
+      right: 20px;
+      animation-delay: 3s;
+    }
+
+    @media (max-width: 768px) {
+      .title-collage h1 span {
+        font-size: 40px;
+        padding: 8px 12px;
+      }
+
+      .title-sub {
+        font-size: 24px;
+        padding: 8px 20px;
+      }
+
+      .announcement-card {
+        padding: 30px 20px;
+      }
+
+      .announcement-title {
+        font-size: 36px;
+      }
+
+      .announcement-body {
+        padding: 20px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .title-collage h1 span {
+        font-size: 30px;
+        padding: 6px 10px;
+      }
+
+      .title-sub {
+        font-size: 20px;
+        padding: 6px 15px;
+      }
+
+      .announcement-title {
+        font-size: 28px;
+      }
+
+      .card-sticker {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- CHESSBOARD BACKGROUND -->
+  <div id="chessboard" aria-hidden="true"></div>
+
+  <!-- Decorative floating stickers -->
+  <div class="sticker-deco star-sticker" style="top: 10%; left: 5%; color: #FF6B6B;">★</div>
+  <div class="sticker-deco star-sticker" style="top: 20%; right: 8%; color: #FFE66D; animation-delay: 1s;">✦</div>
+  <div class="sticker-deco star-sticker" style="top: 60%; left: 3%; color: #4ECDC4; animation-delay: 2s;">●</div>
+  <div class="sticker-deco star-sticker" style="bottom: 25%; right: 5%; color: #6BCF7F; animation-delay: 1.5s;">★</div>
+
+  <!-- Header - Ransom Note Style -->
+  <div class="header-wrap">
+    <div class="title-collage">
+      <h1>
+        <span class="letter-1">P</span>
+        <span class="letter-2">E</span>
+        <span class="letter-3">M</span>
+        <span class="letter-4">I</span>
+        <span class="letter-5">L</span>
+        <span class="letter-6">U</span>
+      </h1>
+      <span class="title-sub">KETUA OSIS 2025</span>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="container-main">
+    <div class="announcement-card">
+      
+      <div class="announcement-header">
+        <h2 class="announcement-title">404 page not found</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHESSBOARD generator script -->
+  <script>
+  (function(){
+    const container = document.getElementById('chessboard');
+    if(!container) return;
+
+    const rootStyles = getComputedStyle(document.documentElement);
+    const colorBlue = rootStyles.getPropertyValue('--card1-light').trim() || 'rgb(200, 223, 235)';
+    const colorYellow = rootStyles.getPropertyValue('--card2-light').trim() || 'rgb(252, 215, 172)';
+    const colorRed = rootStyles.getPropertyValue('--card3-light').trim() || 'rgb(238, 133, 147)';
+    const colorWhite = 'rgb(255, 255, 255)';
+
+    const colorPattern = [colorBlue, colorWhite, colorYellow, colorWhite, colorRed, colorWhite];
+
+    let resizeTimer = null;
+
+    function buildBoard(){
+      const baseCellPx = 80;
+      const cols = Math.ceil(window.innerWidth / baseCellPx);
+      const rows = Math.ceil(window.innerHeight / baseCellPx);
+
+      container.innerHTML = '';
+      container.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      container.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+
+      for(let r = 0; r < rows; r++){
+        for(let c = 0; c < cols; c++){
+          const cell = document.createElement('div');
+          cell.className = 'cb-cell';
+          
+          const patternIndex = (r + c) % 6;
+          cell.style.backgroundColor = colorPattern[patternIndex];
+          
+          container.appendChild(cell);
+        }
+      }
+    }
+
+    buildBoard();
+
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(buildBoard, 150);
+    });
+
+  })();
+  </script>
+</body>
+</html>
